@@ -8,7 +8,7 @@ export const ANIMATION = {
     EASE_OUT: "easeOut" as const,
     EASE_IN_OUT: "easeInOut" as const,
   },
-  
+
   // Durations (in seconds)
   DURATION: {
     FAST: 0.1,
@@ -18,7 +18,7 @@ export const ANIMATION = {
     EXTRA_SLOW: 1,
     SUPER_SLOW: 2,
   },
-  
+
   // Delays (in seconds)
   DELAY: {
     NONE: 0,
@@ -29,7 +29,7 @@ export const ANIMATION = {
     STAGGER_SHORT: 0.02,
     STAGGER_MEDIUM: 0.05,
   },
-} as const
+} as const;
 
 /**
  * Mock playlist gradient colors
@@ -45,7 +45,7 @@ export const PLAYLIST_GRADIENTS = [
   "from-teal-400 to-teal-500",
   "from-cyan-400 to-cyan-500",
   "from-amber-400 to-amber-500",
-] as const
+] as const;
 
 /**
  * Layout constants
@@ -57,5 +57,4 @@ export const LAYOUT = {
     Y: "py-20",
   },
   SECTION_GAP: "mb-12",
-} as const
-
+} as const;

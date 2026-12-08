@@ -41,9 +41,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang='en' suppressHydrationWarning>
       <body className={`font-sans antialiased`} suppressHydrationWarning>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute='class' defaultTheme='dark' enableSystem>
           {children}
           <Analytics />
           <ToastContainer
@@ -55,7 +55,7 @@ export default function RootLayout({
             pauseOnFocusLoss
             draggable={false}
             pauseOnHover={false}
-            theme="colored"
+            theme='colored'
             transition={Bounce}
           />
         </ThemeProvider>

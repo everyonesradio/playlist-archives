@@ -3,14 +3,13 @@
  * Export all reusable UI components
  */
 
-export { Button } from "./button"
-export type { ButtonProps } from "./button"
+export { Button } from "./button";
+export type { ButtonProps } from "./button";
 
-export { Container } from "./container"
+export { Container } from "./container";
 
-export { Section, SectionHeader, SectionTitle } from "./section"
+export { Section, SectionHeader, SectionTitle } from "./section";
 
-export { AnimatedText, AnimatedTextInView } from "./animated-text"
+export { AnimatedText, AnimatedTextInView } from "./animated-text";
 
-export { LoadingSpinner } from "./loading-spinner"
-
+export { LoadingSpinner } from "./loading-spinner";

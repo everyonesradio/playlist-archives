@@ -22,7 +22,7 @@ A modern web application for archiving and browsing playlists from Spotify and A
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - Supabase
 - npm, yarn, pnpm, or bun
 

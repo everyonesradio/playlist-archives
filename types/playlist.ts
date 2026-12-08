@@ -1,32 +1,31 @@
 export interface Playlist {
-  id: number
-  title: string
-  gradient: string
-  curator: string
-  url?: string
-  coverImage?: string
-  trackCount?: number
-  platform?: "spotify" | "apple-music"
+  id: number;
+  title: string;
+  gradient: string;
+  curator: string;
+  url?: string;
+  coverImage?: string;
+  trackCount?: number;
+  platform?: "spotify" | "apple-music";
 }
 
 export interface PlaylistResponse {
-  playlists: Playlist[]
+  playlists: Playlist[];
   pagination: {
-    page: number
-    limit: number
-    totalCount: number
-    totalPages: number
-    hasMore: boolean
-  }
+    page: number;
+    limit: number;
+    totalCount: number;
+    totalPages: number;
+    hasMore: boolean;
+  };
 }
 
 export interface PlaylistCardProps {
-  playlist: Playlist
-  index: number
+  playlist: Playlist;
+  index: number;
 }
 
 export interface PlaylistGridProps {
-  initialCount?: number
-  loadMoreCount?: number
+  initialCount?: number;
+  loadMoreCount?: number;
 }
-
