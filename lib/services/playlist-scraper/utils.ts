@@ -5,9 +5,9 @@ import type { OpenGraphData } from "./types"
  */
 export function decodeHtmlEntities(text: string): string {
   // First decode numeric entities (hex and decimal)
-  let decoded = text
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
+  const decoded = text
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number.parseInt(dec, 10)))
   
   // Then decode named entities
   return decoded

@@ -1,3 +1,4 @@
+import type { JsonLdNode, OwnerNode } from "./types"
 import { decodeHtmlEntities, isValidCurator } from "./utils"
 
 /**
@@ -31,11 +32,11 @@ export function extractSpotifyCurator(html: string): string | null {
  * Extract curator from title tag
  */
 function extractCuratorFromTitle(html: string): string | null {
-  const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i)
+  const titleMatch = /<title[^>]*>([^<]+)<\/title>/i.exec(html)
   if (!titleMatch?.[1]) return null
 
   const title = decodeHtmlEntities(titleMatch[1])
-  const titleByMatch = title.match(/(?:by|from)\s+([^•\n·•\r|]+?)(?:\s*[-|•]|\s*on Spotify|$)/i)
+  const titleByMatch = /(?:by|from)\s+([^•\n·•\r|]+?)(?:\s*[-|•]|\s*on Spotify|$)/i.exec(title)
   
   if (titleByMatch?.[1]) {
     const curator = titleByMatch[1].trim()
@@ -51,8 +52,8 @@ function extractCuratorFromTitle(html: string): string | null {
  * Extract curator from description meta tag
  */
 function extractCuratorFromDescription(html: string): string | null {
-  const descriptionMatch = html.match(/<meta\s+property=["']og:description["']\s+content=["']([^"']+)["']/i) ||
-    html.match(/<meta\s+content=["']([^"']+)["']\s+property=["']og:description["']/i)
+  const descriptionMatch = (/<meta\s+property=["']og:description["']\s+content=["']([^"']+)["']/i.exec(html)) ||
+    (/<meta\s+content=["']([^"']+)["']\s+property=["']og:description["']/i.exec(html))
   
   if (!descriptionMatch?.[1]) return null
 
@@ -95,15 +96,15 @@ function extractCuratorFromEmbeddedJson(html: string): string | null {
     if (!match?.[1]) continue
 
     try {
-      const data = JSON.parse(match[1])
+      const data: unknown = JSON.parse(match[1])
       const owner = findOwnerInObject(data)
       if (owner) return decodeHtmlEntities(owner)
     } catch {
       // Try regex extraction from JSON string
       const ownerMatches = [
-        match[1].match(/"owner":\s*\{[^}]*"displayName":\s*"([^"]+)"/i),
-        match[1].match(/"displayName":\s*"([^"]+)"[^}]*"owner"/i),
-        match[1].match(/"owner":\s*\{[^}]*"name":\s*"([^"]+)"/i),
+        /"owner":\s*\{[^}]*"displayName":\s*"([^"]+)"/i.exec(match[1]),
+        /"displayName":\s*"([^"]+)"[^}]*"owner"/i.exec(match[1]),
+        /"owner":\s*\{[^}]*"name":\s*"([^"]+)"/i.exec(match[1]),
       ]
       
       for (const ownerMatch of ownerMatches) {
@@ -120,8 +121,9 @@ function extractCuratorFromEmbeddedJson(html: string): string | null {
 /**
  * Recursively search for owner information in nested objects
  */
-function findOwnerInObject(obj: any): string | null {
-  if (typeof obj !== 'object' || obj === null) return null
+function findOwnerInObject(value: unknown): string | null {
+  if (typeof value !== 'object' || value === null) return null
+  const obj = value as OwnerNode
   
   if (obj.owner?.display_name) return obj.owner.display_name
   if (obj.creator?.display_name) return obj.creator.display_name
@@ -147,7 +149,7 @@ function extractCuratorFromJsonLd(html: string): string | null {
   
   for (const match of jsonLdMatches) {
     try {
-      const jsonLd = JSON.parse(match[1])
+      const jsonLd = JSON.parse(match[1]) as JsonLdNode
       if (jsonLd.byArtist?.name) return decodeHtmlEntities(jsonLd.byArtist.name)
       if (jsonLd.creator?.name) return decodeHtmlEntities(jsonLd.creator.name)
       if (jsonLd.author?.name) return decodeHtmlEntities(jsonLd.author.name)
@@ -164,8 +166,8 @@ function extractCuratorFromJsonLd(html: string): string | null {
  * Extract curator from meta tags
  */
 function extractCuratorFromMetaTags(html: string): string | null {
-  const ownerMetaMatch = html.match(/<meta\s+property=["']music:creator["']\s+content=["']([^"']+)["']/i) ||
-    html.match(/<meta\s+name=["']author["']\s+content=["']([^"']+)["']/i)
+  const ownerMetaMatch = (/<meta\s+property=["']music:creator["']\s+content=["']([^"']+)["']/i.exec(html)) ||
+    (/<meta\s+name=["']author["']\s+content=["']([^"']+)["']/i.exec(html))
   
   if (ownerMetaMatch?.[1]) {
     return decodeHtmlEntities(ownerMetaMatch[1])

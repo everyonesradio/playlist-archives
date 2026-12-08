@@ -1,8 +1,10 @@
-import type React from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import type React from "react";
+
 import { Analytics } from "@vercel/analytics/next";
 import { ToastContainer, Bounce } from "react-toastify";
+
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "react-toastify/dist/ReactToastify.css";

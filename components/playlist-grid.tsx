@@ -1,8 +1,9 @@
 "use client"
 
 import { useState, useEffect, useRef, useCallback } from "react"
-import PlaylistCard from "@/components/playlist-card"
+
 import AddPlaylistCard from "@/components/add-playlist-card"
+import PlaylistCard from "@/components/playlist-card"
 import { LoadingSpinner } from "@/components/ui"
 import type { Playlist, PlaylistResponse } from "@/types/playlist"
 
@@ -37,7 +38,7 @@ export default function PlaylistGrid({ onAddPlaylistClick }: PlaylistGridProps) 
         throw new Error("Failed to fetch playlists")
       }
 
-      const data: PlaylistResponse = await response.json()
+      const data = (await response.json()) as PlaylistResponse
       
       if (append) {
         setPlaylists((prev) => [...prev, ...data.playlists])

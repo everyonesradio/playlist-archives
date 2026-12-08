@@ -1,10 +1,12 @@
 "use client"
 
 import { useState } from "react"
+
 import { motion } from "framer-motion"
 import { Plus } from "lucide-react"
-import { ANIMATION } from "@/lib/constants"
+
 import { PlaylistCover3D } from "@/components/cover-art"
+import { ANIMATION } from "@/lib/constants"
 
 interface AddPlaylistCardProps {
   readonly index: number

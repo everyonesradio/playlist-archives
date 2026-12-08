@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
+
 import { PLAYLIST_GRADIENTS } from "@/lib/constants"
 
 /**
@@ -34,7 +35,7 @@ export function generateMockPlaylists(count: number, gradients: readonly string[
 /**
  * Debounce function for performance optimization
  */
-export function debounce<T extends (...args: any[]) => any>(
+export function debounce<T extends (...args: never[]) => unknown>(
   func: T,
   wait: number
 ): (...args: Parameters<T>) => void {

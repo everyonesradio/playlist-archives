@@ -1,12 +1,13 @@
 "use client"
 
+import { useRef } from "react"
+
 import {
-  KeyframeOptions,
+  type KeyframeOptions,
   animate,
   useInView,
   useIsomorphicLayoutEffect,
 } from "framer-motion"
-import { useRef } from "react"
 
 type AnimatedCounterProps = {
   from: number

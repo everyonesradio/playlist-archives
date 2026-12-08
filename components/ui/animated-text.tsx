@@ -1,5 +1,7 @@
 import * as React from "react"
+
 import { motion } from "framer-motion"
+
 import { ANIMATION } from "@/lib/constants"
 
 interface AnimatedTextProps {

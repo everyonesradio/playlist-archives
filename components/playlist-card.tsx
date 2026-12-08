@@ -1,10 +1,12 @@
 "use client"
 
 import { useState } from "react"
+
 import { motion } from "framer-motion"
+
+import { PlaylistCover3D } from "@/components/cover-art"
 import { ANIMATION } from "@/lib/constants"
 import type { PlaylistCardProps } from "@/types/playlist"
-import { PlaylistCover3D } from "@/components/cover-art"
 
 export default function PlaylistCard({ playlist, index }: PlaylistCardProps) {
   const [isHovered, setIsHovered] = useState(false)

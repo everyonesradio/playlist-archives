@@ -3,11 +3,12 @@
 import { motion } from "framer-motion"
 import { ArrowDown } from "lucide-react"
 import useSWR from "swr"
+
+import AnimatedCounter from "@/components/animated-counter"
 import ThemeToggle from "@/components/theme-toggle"
 import { Section, AnimatedText } from "@/components/ui"
 import { ANIMATION } from "@/lib/constants"
 import { scrollToElement } from "@/lib/utils"
-import AnimatedCounter from "@/components/animated-counter"
 
 export default function LandingSection() {
   const { data } = useSWR<{ count: number }>("/api/playlists/count")

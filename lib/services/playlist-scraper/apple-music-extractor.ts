@@ -1,3 +1,4 @@
+import type { JsonLdNode } from "./types"
 import { decodeHtmlEntities, isValidCurator } from "./utils"
 
 /**
@@ -123,7 +124,7 @@ function extractCuratorFromJsonLd(html: string): string | null {
   
   for (const match of jsonLdMatches) {
     try {
-      const jsonLd = JSON.parse(match[1])
+      const jsonLd = JSON.parse(match[1]) as JsonLdNode
       if (jsonLd.byArtist?.name) return decodeHtmlEntities(jsonLd.byArtist.name)
       if (jsonLd.creator?.name) return decodeHtmlEntities(jsonLd.creator.name)
       if (jsonLd.author?.name) return decodeHtmlEntities(jsonLd.author.name)

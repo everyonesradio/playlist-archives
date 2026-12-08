@@ -1,11 +1,12 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
+
 import { motion, AnimatePresence } from "framer-motion"
 import { X, Music, ExternalLink, Loader2 } from "lucide-react"
 import { toast } from "react-toastify"
+
 import { validatePlaylistUrl, cleanPlaylistUrl } from "@/lib/utils"
 
 interface PlaylistDialogProps {
@@ -44,12 +45,12 @@ export default function PlaylistDialog({ open, onOpenChange, onPlaylistAdded }: 
         body: JSON.stringify({ url: cleanedUrl }),
       })
 
-      const data = await response.json()
+      const data = (await response.json()) as { error?: string }
 
       if (!response.ok) {
         if (response.status === 409 || data.error === "Playlist already exists") {
           toast.error("Playlist already exists")
-          setError(data.error)
+          setError(data.error ?? null)
         } else {
           toast.error("Error adding playlist")
           setError(data.error || "Failed to add playlist")

@@ -1,8 +1,11 @@
 "use client"
 
-import React, { useRef } from "react"
+import type React from "react";
+import { useRef } from "react"
+
 import { motion } from "framer-motion"
 import { Music2 } from "lucide-react"
+
 import ParallaxCard from "./ParallaxCard.js"
 
 interface PlaylistCover3DProps {

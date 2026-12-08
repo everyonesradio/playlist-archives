@@ -1,8 +1,9 @@
 import { extractPlatformFromUrl, generateRandomGradient } from "@/lib/utils"
-import { extractSpotifyCurator } from "./spotify-extractor"
+
 import { extractAppleMusicCurator, cleanAppleMusicTitle } from "./apple-music-extractor"
-import { extractOpenGraphData, isMosaicImage, isAppleMusicLogoImage, decodeHtmlEntities } from "./utils"
+import { extractSpotifyCurator } from "./spotify-extractor"
 import type { ScrapedPlaylistData } from "./types"
+import { extractOpenGraphData, isMosaicImage, isAppleMusicLogoImage, decodeHtmlEntities } from "./utils"
 
 /**
  * Fetch HTML content from a URL
@@ -61,7 +62,7 @@ export async function scrapePlaylistMetadata(
     let curator: string | null = null
     if (platform === "spotify") {
       curator = extractSpotifyCurator(html)
-    } else if (platform === "apple-music") {
+    } else {
       curator = extractAppleMusicCurator(html, url)
     }
 

@@ -1,9 +1,10 @@
 "use client"
 
 import { SWRConfig } from "swr"
-import LandingSection from "@/components/landing-section"
+
 import ArchiveSection from "@/components/archive-section"
 import GrainTexture from "@/components/grain-texture"
+import LandingSection from "@/components/landing-section"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 

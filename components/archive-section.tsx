@@ -1,10 +1,12 @@
 "use client"
 
 import { useState, useRef } from "react"
+
 import { Plus } from "lucide-react"
 import { useSWRConfig } from "swr"
-import PlaylistGrid from "@/components/playlist-grid"
+
 import PlaylistDialog from "@/components/playlist-dialog"
+import PlaylistGrid from "@/components/playlist-grid"
 import { Section, SectionHeader, SectionTitle, Container, AnimatedTextInView, Button } from "@/components/ui"
 import { ANIMATION } from "@/lib/constants"
 

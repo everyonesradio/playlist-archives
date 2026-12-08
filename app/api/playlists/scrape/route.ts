@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server"
+import { type NextRequest, NextResponse } from "next/server"
+
 import { 
   createPlaylistEntry, 
   scrapeAndUpdatePlaylist 
@@ -7,7 +8,7 @@ import { validatePlaylistUrl } from "@/lib/utils"
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
+    const body = (await request.json()) as { url?: unknown }
     const { url } = body
 
     if (!url || typeof url !== "string") {
