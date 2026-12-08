@@ -9,7 +9,7 @@
     "esModuleInterop": true,
     "ignoreDeprecations": "5.0",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",

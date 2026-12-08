@@ -39,8 +39,14 @@ export default class ParallaxCard extends React.Component {
     if (!this.props.isStatic) {
       const targetNode = this.node;
       if (targetNode) {
-        const width = targetNode.clientWidth || targetNode.offsetWidth || targetNode.scrollWidth;
-        const height = targetNode.clientHeight || targetNode.offsetHeight || targetNode.scrollHeight;
+        const width =
+          targetNode.clientWidth ||
+          targetNode.offsetWidth ||
+          targetNode.scrollWidth;
+        const height =
+          targetNode.clientHeight ||
+          targetNode.offsetHeight ||
+          targetNode.scrollHeight;
         if (width && height) {
           this.setState({
             rootElemWidth: width,
@@ -48,7 +54,7 @@ export default class ParallaxCard extends React.Component {
           });
         }
       }
-      
+
       if (this.props.isHovered === undefined && this.node) {
         this.nodeMouseMove = (e) => {
           this.handleMove({ pageX: e.pageX, pageY: e.pageY });
@@ -59,19 +65,22 @@ export default class ParallaxCard extends React.Component {
         this.nodeMouseLeave = () => {
           this.handleLeave();
         };
-        
-        this.node.addEventListener('mousemove', this.nodeMouseMove);
-        this.node.addEventListener('mouseenter', this.nodeMouseEnter);
-        this.node.addEventListener('mouseleave', this.nodeMouseLeave);
+
+        this.node.addEventListener("mousemove", this.nodeMouseMove);
+        this.node.addEventListener("mouseenter", this.nodeMouseEnter);
+        this.node.addEventListener("mouseleave", this.nodeMouseLeave);
       }
     }
   };
 
   componentDidUpdate = (prevProps) => {
     if (this.props.isHovered !== undefined && !this.props.isStatic) {
-      const wasHovered = prevProps.isHovered !== undefined ? prevProps.isHovered : this.state.isOnHover;
+      const wasHovered =
+        prevProps.isHovered !== undefined
+          ? prevProps.isHovered
+          : this.state.isOnHover;
       const isNowHovered = this.props.isHovered;
-      
+
       if (isNowHovered && !wasHovered) {
         this.setState({ isOnHover: true });
       } else if (!isNowHovered && wasHovered) {
@@ -86,10 +95,13 @@ export default class ParallaxCard extends React.Component {
           layersTransform: [],
         });
       }
-      
-      if (this.props.mousePosition && isNowHovered && 
-          (this.props.mousePosition.pageX !== prevProps.mousePosition?.pageX || 
-           this.props.mousePosition.pageY !== prevProps.mousePosition?.pageY)) {
+
+      if (
+        this.props.mousePosition &&
+        isNowHovered &&
+        (this.props.mousePosition.pageX !== prevProps.mousePosition?.pageX ||
+          this.props.mousePosition.pageY !== prevProps.mousePosition?.pageY)
+      ) {
         this.handleMove(this.props.mousePosition);
       }
     }
@@ -98,32 +110,38 @@ export default class ParallaxCard extends React.Component {
   componentWillUnmount = () => {
     if (this.node && !this.props.isStatic) {
       if (this.nodeMouseMove) {
-        this.node.removeEventListener('mousemove', this.nodeMouseMove);
+        this.node.removeEventListener("mousemove", this.nodeMouseMove);
       }
       if (this.nodeMouseEnter) {
-        this.node.removeEventListener('mouseenter', this.nodeMouseEnter);
+        this.node.removeEventListener("mouseenter", this.nodeMouseEnter);
       }
       if (this.nodeMouseLeave) {
-        this.node.removeEventListener('mouseleave', this.nodeMouseLeave);
+        this.node.removeEventListener("mouseleave", this.nodeMouseLeave);
       }
     }
   };
 
   handleMove = ({ pageX, pageY }) => {
     if (this.props.isStatic) return;
-    
+
     const targetNode = this.node;
     if (!targetNode) return;
-    
+
     const layerCount = this.state.layers ? this.state.layers.length : 1;
     let { rootElemWidth, rootElemHeight } = this.state;
-    
+
     if (!rootElemWidth || !rootElemHeight) {
-      rootElemWidth = targetNode.clientWidth || targetNode.offsetWidth || targetNode.scrollWidth;
-      rootElemHeight = targetNode.clientHeight || targetNode.offsetHeight || targetNode.scrollHeight;
+      rootElemWidth =
+        targetNode.clientWidth ||
+        targetNode.offsetWidth ||
+        targetNode.scrollWidth;
+      rootElemHeight =
+        targetNode.clientHeight ||
+        targetNode.offsetHeight ||
+        targetNode.scrollHeight;
       if (!rootElemWidth || !rootElemHeight) return;
     }
-    
+
     const bodyScrollTop =
       document.body.scrollTop ||
       document.getElementsByTagName("html")[0].scrollTop;
@@ -235,19 +253,23 @@ export default class ParallaxCard extends React.Component {
   };
 
   render() {
-    const perspectiveValue = this.state.rootElemWidth > 0 ? this.state.rootElemWidth * 3 : 1000;
+    const perspectiveValue =
+      this.state.rootElemWidth > 0 ? this.state.rootElemWidth * 3 : 1000;
     // Use external hover state if provided, otherwise use internal state
-    const isHovered = this.props.isHovered !== undefined ? this.props.isHovered : this.state.isOnHover;
-    
+    const isHovered =
+      this.props.isHovered !== undefined
+        ? this.props.isHovered
+        : this.state.isOnHover;
+
     return (
-      <div 
-        style={{ 
-          display: "flex", 
-          width: "100%", 
-          height: "100%", 
+      <div
+        style={{
+          display: "flex",
+          width: "100%",
+          height: "100%",
           perspective: `${perspectiveValue}px`,
           perspectiveOrigin: "center center",
-          pointerEvents: "auto"
+          pointerEvents: "auto",
         }}
         ref={(node) => {
           this.node = node;
@@ -274,7 +296,7 @@ export default class ParallaxCard extends React.Component {
               height: "100%",
               borderRadius: this.props.borderRadius,
               transition: "all 0.2s ease-out",
-              transform: this.props.isStatic 
+              transform: this.props.isStatic
                 ? "rotateY(15deg)"
                 : `rotateY(${15 + (this.state.container?.additionalRotateY || 0)}deg) rotateX(${this.state.container?.additionalRotateX || 0}deg) scale(${this.state.container?.scale || 1})`,
             }}
@@ -317,4 +339,3 @@ export default class ParallaxCard extends React.Component {
     );
   }
 } // Thank you to jamipuchi for the 3D card (https://github.com/jamipuchi/animated-3d-card)
-

@@ -7,6 +7,8 @@ Playlist Archives: a web app for archiving and browsing playlists from Spotify a
 ```bash
 npm run dev             # localhost:3000
 npm run lint            # ESLint
+npm run format          # Prettier
+npm run format:check    # what CI runs
 npm run type-check      # tsc --noEmit
 npm run prisma:migrate  # Prisma migrate dev
 npm run build           # production build
@@ -15,8 +17,11 @@ npm run build           # production build
 ## Conventions
 
 - **Commits:** one short lowercase sentence about why. No `feat:` prefixes. `&` for and, `w/` for with.
-- **Branches:** `TS-<id>/<slug>`, where `TS-<id>` is the ticket's Task ID in the Notion Project Plan and the slug is 2–3 lowercase words, e.g. `TS-115/fix-links`. No ticket yet? Create one first. Never commit to `main`.
+- **Branches:** `TS-<id>/<slug>` from `develop`, where `TS-<id>` is the ticket's Task ID in the Notion Project Plan and the slug is 2–3 lowercase words, e.g. `TS-115/fix-links`. No ticket yet? Create one first. Never commit to `main`.
+- **PRs** go into `develop` (staging). `main` is production.
+- **Deploy:** a PR from `develop` into `main` titled `Deploy to prod (M/D)`, then a PR from `main` into `develop` titled `Sync w/ main (M/D)`.
 - **PR titles:** a short Title Case headline.
+- **Lint & format:** ESLint, Prettier and CI come from [`@everyonesradio/config`](https://github.com/everyonesradio/config). Repo-specific rules go in the options in `eslint.config.mjs`.
 
 ## Notion is the project brain
 

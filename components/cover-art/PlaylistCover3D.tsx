@@ -1,17 +1,20 @@
-"use client"
+"use client";
 
-import React, { useRef } from "react"
-import { motion } from "framer-motion"
-import { Music2 } from "lucide-react"
-import ParallaxCard from "./ParallaxCard.js"
+import type React from "react";
+import { useRef } from "react";
+
+import { motion } from "framer-motion";
+import { Music2 } from "lucide-react";
+
+import ParallaxCard from "./ParallaxCard.js";
 
 interface PlaylistCover3DProps {
-  readonly coverImage?: string
-  readonly gradient: string
-  readonly isHovered?: boolean
-  readonly mousePosition?: { pageX: number; pageY: number }
-  readonly platform?: "spotify" | "apple-music"
-  readonly children?: React.ReactNode
+  readonly coverImage?: string;
+  readonly gradient: string;
+  readonly isHovered?: boolean;
+  readonly mousePosition?: { pageX: number; pageY: number };
+  readonly platform?: "spotify" | "apple-music";
+  readonly children?: React.ReactNode;
 }
 
 export default function PlaylistCover3D({
@@ -22,18 +25,18 @@ export default function PlaylistCover3D({
   platform,
   children,
 }: PlaylistCover3DProps) {
-  const hasCoverImage = coverImage && coverImage.trim().length > 0
-  const containerRef = useRef<HTMLDivElement>(null)
-  const backgroundSize = platform === "apple-music" ? "280%" : "cover"
+  const hasCoverImage = coverImage && coverImage.trim().length > 0;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const backgroundSize = platform === "apple-music" ? "280%" : "cover";
 
   return (
-    <div 
+    <div
       ref={containerRef}
-      className="w-full h-full flex items-center justify-center" 
+      className='w-full h-full flex items-center justify-center'
       style={{ pointerEvents: "auto" }}
     >
       <motion.div
-        className="w-[85%] h-[85%]"
+        className='w-[85%] h-[85%]'
         animate={{
           rotateX: [0, 3, -3, 0],
           y: [0, -6, 0],
@@ -52,7 +55,7 @@ export default function PlaylistCover3D({
         <div style={{ width: "100%", height: "100%", pointerEvents: "auto" }}>
           <ParallaxCard
             isStatic={false}
-            borderRadius="0.5rem"
+            borderRadius='0.5rem'
             shineStrength={0.5}
             cursorPointer={true}
             isHovered={isHovered}
@@ -71,7 +74,9 @@ export default function PlaylistCover3D({
                 width: "100%",
                 height: "100%",
                 position: "relative",
-                backgroundImage: hasCoverImage ? `url(${coverImage})` : undefined,
+                backgroundImage: hasCoverImage
+                  ? `url(${coverImage})`
+                  : undefined,
                 backgroundSize: backgroundSize,
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -80,8 +85,11 @@ export default function PlaylistCover3D({
               }}
             >
               {!hasCoverImage && !children && (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Music2 className="w-10 h-10 text-white/60" strokeWidth={1.5} />
+                <div className='absolute inset-0 flex items-center justify-center'>
+                  <Music2
+                    className='w-10 h-10 text-white/60'
+                    strokeWidth={1.5}
+                  />
                 </div>
               )}
               {children}
@@ -90,6 +98,5 @@ export default function PlaylistCover3D({
         </div>
       </motion.div>
     </div>
-  )
+  );
 }
-

@@ -1,9 +1,10 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { LAYOUT } from "@/lib/constants"
+import type * as React from "react";
+
+import { LAYOUT } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function Container({ children, className, ...props }: ContainerProps) {
@@ -14,6 +15,5 @@ export function Container({ children, className, ...props }: ContainerProps) {
     >
       {children}
     </div>
-  )
+  );
 }
-

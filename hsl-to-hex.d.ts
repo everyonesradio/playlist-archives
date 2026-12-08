@@ -9,4 +9,3 @@ declare module "hsl-to-hex" {
   function hsl(hue: number, saturation: number, luminosity: number): string;
   export default hsl;
 }
-
