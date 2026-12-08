@@ -1,0 +1,27 @@
+# AGENTS.md — Playlist Archives
+
+Playlist Archives: a web app for archiving and browsing playlists from Spotify and Apple Music. It scrapes playlist metadata (title, curator, cover image) from Open Graph tags and stores it in Supabase.
+
+## Commands
+
+```bash
+npm run dev             # localhost:3000
+npm run lint            # ESLint
+npm run type-check      # tsc --noEmit
+npm run prisma:migrate  # Prisma migrate dev
+npm run build           # production build
+```
+
+## Conventions
+
+- **Commits:** one short lowercase sentence about why. No `feat:` prefixes. `&` for and, `w/` for with.
+- **PR titles:** a short Title Case headline.
+
+## Notion is the project brain
+
+The plan for Playlist Archives lives in Notion: [Playlist Archives](https://app.notion.com/p/430a631088a48134b6dcece273ebaf25). It holds what the project is, the roadmap, decisions, docs and what needs a person. The rules are in [How we run projects](https://app.notion.com/p/430a631088a48140aa61d205d325b057).
+
+- When a change alters the roadmap, a decision, what the product does or its status, update the Notion page in the same session: the date in the Now box, Roadmap, Decisions and Needs a person.
+- Link GitHub issues and PRs from Notion; don't copy them.
+- No Notion access? Say so in the PR body and list what the page needs.
+- Clients, partnerships and money stay in Notion, never in this repo.
